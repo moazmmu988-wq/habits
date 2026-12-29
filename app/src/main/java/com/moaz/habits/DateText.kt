@@ -27,3 +27,17 @@ fun monthTitle(year: Int, month: Int): String = "${monthName(month)} $year"
 fun weekCol(d: LocalDate): Int = (d.dayOfWeek.value - 6 + 7) % 7
 
 val weekShort = listOf("س", "ح", "ن", "ث", "ر", "خ", "ج")
+
+/** ترتيب أيام الأسبوع زي شبكة الشهر: السبت أول يوم. */
+val dayOrder = listOf(6, 7, 1, 2, 3, 4, 5)
+
+/** اسم مختصر بس مقروء لكل يوم. */
+fun dayShort(iso: Int): String = when (iso) {
+    1 -> "اثن"
+    2 -> "ثلا"
+    3 -> "أرب"
+    4 -> "خمي"
+    5 -> "جمع"
+    6 -> "سبت"
+    else -> "أحد"
+}

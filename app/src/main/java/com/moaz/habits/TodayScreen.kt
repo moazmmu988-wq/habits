@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -113,7 +114,16 @@ fun TodayScreen(
                             .padding(vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("الأرشيف (${archived.size})", style = ts(13, FontWeight.Normal, TextDim))
+                        Text("الأرشيف", style = ts(13, FontWeight.Normal, TextDim))
+                        Spacer(Modifier.width(6.dp))
+                        Box(
+                            Modifier
+                                .clip(CircleShape)
+                                .background(CardHi)
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
+                        ) {
+                            Text("${archived.size}", style = ts(11, FontWeight.Bold, TextDim))
+                        }
                         Spacer(Modifier.weight(1f))
                         Text(if (showArchived) "اخفاء" else "عرض", style = ts(13, FontWeight.Normal, Gold))
                     }

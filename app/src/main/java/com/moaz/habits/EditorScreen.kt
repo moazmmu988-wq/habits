@@ -114,31 +114,23 @@ fun EditorScreen(
             Spacer(Modifier.height(20.dp))
             Text("أيام العادة", style = ts(13, FontWeight.Normal, TextDim))
             Spacer(Modifier.height(8.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                for (d in 1..7) {
+            // نفس ترتيب شبكة الشهر: السبت أول يوم في الأسبوع
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                for (d in dayOrder) {
                     val on = days.contains(d)
-                    val label = when (d) {
-                        1 -> "ن"
-                        2 -> "ث"
-                        3 -> "ر"
-                        4 -> "خ"
-                        5 -> "ج"
-                        6 -> "س"
-                        else -> "ح"
-                    }
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .height(48.dp)
-                            .clip(CircleShape)
+                            .height(44.dp)
+                            .clip(RoundedCornerShape(14.dp))
                             .background(if (on) Gold else Card)
-                            .border(1.dp, if (on) Gold else Line, CircleShape)
+                            .border(1.dp, if (on) Gold else Line, RoundedCornerShape(14.dp))
                             .clickable {
                                 days = if (on) days - d else days + d
                             },
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(label, style = ts(15, FontWeight.Bold, if (on) OnGold else TextDim))
+                        Text(dayShort(d), style = ts(12, FontWeight.Bold, if (on) OnGold else TextDim), maxLines = 1)
                     }
                 }
             }
