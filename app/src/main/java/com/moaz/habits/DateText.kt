@@ -8,9 +8,9 @@ private val months = listOf(
 )
 
 fun dayName(d: LocalDate): String = when (d.dayOfWeek.value) {
-    1 -> "الاتنين"
-    2 -> "التلات"
-    3 -> "الأربع"
+    1 -> "الاثنين"
+    2 -> "الثلاثاء"
+    3 -> "الأربعاء"
     4 -> "الخميس"
     5 -> "الجمعة"
     6 -> "السبت"

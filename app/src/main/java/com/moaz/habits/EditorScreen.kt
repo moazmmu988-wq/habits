@@ -170,7 +170,7 @@ fun EditorScreen(
                     containerColor = Gold,
                     contentColor = OnGold,
                     disabledContainerColor = CardHi,
-                    disabledContentColor = TextFaint
+                    disabledContentColor = TextDim
                 )
             ) {
                 Text("حفظ", style = ts(18, FontWeight.Bold, OnGold))

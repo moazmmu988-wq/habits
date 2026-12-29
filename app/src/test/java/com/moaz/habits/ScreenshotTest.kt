@@ -35,7 +35,7 @@ class ScreenshotTest {
         Habit("1", "مذاكرة", "📖", (1..7).toSet(), today.minusDays(60), false, back(12)),
         Habit("2", "رياضة", "🏃", (1..7).toSet(), today.minusDays(60), false, back(4)),
         Habit("3", "قرآن", "🕌", (1..7).toSet(), today.minusDays(60), false, setOf(today.minusDays(1), today.minusDays(2))),
-        Habit("4", "مياه ٨ كوبايات", "💧", (1..7).toSet(), today.minusDays(60), false, emptySet()),
+        Habit("4", "مياه 8 كوبايات", "💧", (1..7).toSet(), today.minusDays(60), false, emptySet()),
         Habit("5", "نوم بدري", "🌙", setOf(1, 2, 3, 4, 5), today.minusDays(60), false, emptySet()),
         Habit("6", "قراءة صفحة", "📝", (1..7).toSet(), today.minusDays(60), true, back(9))
     )

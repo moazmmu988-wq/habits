@@ -95,14 +95,14 @@ fun DetailScreen(
             Surface(color = Card, shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        RoundButton("‹", 34) { month = month.minusMonths(1) }
+                        RoundButton("›", 34) { month = month.minusMonths(1) }
                         Text(
                             monthTitle(month.year, month.monthValue),
                             style = ts(16, FontWeight.Bold),
                             textAlign = TextAlign.Center,
                             modifier = Modifier.weight(1f)
                         )
-                        RoundButton("›", 34) { month = month.plusMonths(1) }
+                        RoundButton("‹", 34) { month = month.plusMonths(1) }
                     }
                     Spacer(Modifier.height(12.dp))
                     MonthGrid(habit, month, today, onToggleDay)
